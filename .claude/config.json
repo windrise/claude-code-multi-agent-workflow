@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "project": {
+    "name": "OpenFOAM GPU Acceleration",
+    "type": "cuda_development",
+    "docker": {
+      "container": "openfoam10",
+      "image": "openfoam10-cuda",
+      "service": "openfoam10"
+    }
+  },
+  "agents": {
+    "manager": {
+      "enabled": true,
+      "auto_decompose": true,
+      "max_subtasks": 10
+    },
+    "planner": {
+      "enabled": true,
+      "optimization_enabled": true,
+      "default_effort_unit": "hours"
+    },
+    "actor": {
+      "enabled": true,
+      "safe_mode": true,
+      "require_validation": true
+    },
+    "testor": {
+      "enabled": true,
+      "default_iterations": 3,
+      "performance_tracking": true
+    }
+  },
+  "workflow": {
+    "auto_save": true,
+    "state_persistence": true,
+    "logging_level": "INFO"
+  }
+}
